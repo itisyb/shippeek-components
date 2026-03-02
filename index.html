@@ -391,6 +391,134 @@
       color: var(--p-text-secondary);
     }
 
+    /* ─── Code block ──────────────────────────── */
+    .code-block {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      border-radius: var(--p-radius-200);
+      padding: 14px 16px;
+      font-family: var(--p-font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    .code-block .comment { color: #6a9955; }
+    .code-block .keyword { color: #569cd6; }
+    .code-block .string { color: #ce9178; }
+    .code-block .tag { color: #569cd6; }
+    .code-block .attr { color: #9cdcfe; }
+    .code-block .punct { color: #808080; }
+
+    .code-label {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: var(--p-font-mono);
+      margin-bottom: 8px;
+    }
+
+    .code-label-shell {
+      background: rgba(255,255,255,.08);
+      color: #8a8a8a;
+    }
+
+    .code-label-html {
+      background: rgba(227, 76, 38, 0.1);
+      color: #e34c26;
+    }
+
+    .code-label-react {
+      background: rgba(97, 218, 251, 0.1);
+      color: #61dafb;
+    }
+
+    .code-label-ts {
+      background: rgba(49, 120, 198, 0.1);
+      color: #3178c6;
+    }
+
+    /* ─── Tabs ────────────────────────────────── */
+    .tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--p-border-secondary);
+      margin-bottom: var(--p-space-400);
+    }
+
+    .tab {
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 550;
+      color: var(--p-text-subdued);
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: var(--p-font);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.1s;
+    }
+
+    .tab:hover { color: var(--p-text); }
+
+    .tab.active {
+      color: var(--p-text);
+      border-bottom-color: var(--p-text);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ─── Step list ───────────────────────────── */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: var(--p-space-500);
+    }
+
+    .step {
+      display: flex;
+      gap: var(--p-space-400);
+    }
+
+    .step-number {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--p-bg-fill-brand);
+      color: var(--p-text-inverse);
+      font-size: 12px;
+      font-weight: 650;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--p-text);
+      margin-bottom: var(--p-space-200);
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--p-text-secondary);
+      line-height: 1.5;
+      margin-bottom: var(--p-space-300);
+    }
+
     /* ─── Responsive ───────────────────────────── */
     @media (max-width: 720px) {
       .page { padding: var(--p-space-500) var(--p-space-400) 64px; }
@@ -423,6 +551,144 @@
     <div class="page-header">
       <h1>Components</h1>
       <p>Self-contained web components for shipment tracking and rate comparison. Drop into React, Vue, Svelte, Astro, or plain HTML.</p>
+    </div>
+
+    <!-- ─── Getting started ─────────────────────── -->
+    <div class="component-section">
+      <div class="component-header">
+        <h2>Getting started</h2>
+        <p>Install the package and start using components in under a minute.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-section">
+          <div class="card-section-header">Install</div>
+          <div class="code-block">
+            <span class="code-label code-label-shell">shell</span>
+<pre><span class="comment"># npm</span>
+npm install @shippeek/components
+
+<span class="comment"># bun</span>
+bun add @shippeek/components
+
+<span class="comment"># yarn</span>
+yarn add @shippeek/components</pre>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <div class="card-section-header">Usage</div>
+          <div class="card-section-desc">These are standard web components — they work in any framework or plain HTML. Pick your stack below.</div>
+
+          <div class="tabs" id="usage-tabs">
+            <button class="tab active" data-tab="html">HTML</button>
+            <button class="tab" data-tab="react">React</button>
+            <button class="tab" data-tab="vue">Vue</button>
+            <button class="tab" data-tab="svelte">Svelte</button>
+          </div>
+
+          <div class="tab-panel active" id="tab-html">
+            <div class="code-block">
+              <span class="code-label code-label-html">HTML</span>
+<pre><span class="comment">&lt;!-- Load the components --&gt;</span>
+<span class="tag">&lt;script</span> <span class="attr">type</span>=<span class="string">"module"</span> <span class="attr">src</span>=<span class="string">"node_modules/@shippeek/components/dist/index.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+
+<span class="comment">&lt;!-- Use them anywhere --&gt;</span>
+<span class="tag">&lt;shippeek-tracker</span>
+  <span class="attr">tracking-number</span>=<span class="string">"794644790138"</span>
+  <span class="attr">carrier</span>=<span class="string">"fedex"</span>
+  <span class="attr">api-key</span>=<span class="string">"your-api-key"</span>
+<span class="tag">&gt;&lt;/shippeek-tracker&gt;</span>
+
+<span class="tag">&lt;shippeek-rates</span>
+  <span class="attr">api-key</span>=<span class="string">"your-api-key"</span>
+  <span class="attr">mode</span>=<span class="string">"ltl"</span>
+  <span class="attr">request-json</span>=<span class="string">'{"originPostalCode":"90210","destPostalCode":"10001","items":[{"weight":500}]}'</span>
+<span class="tag">&gt;&lt;/shippeek-rates&gt;</span></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-react">
+            <div class="code-block">
+              <span class="code-label code-label-react">React / Next.js</span>
+<pre><span class="keyword">import</span> <span class="string">'@shippeek/components'</span>;
+
+<span class="keyword">function</span> TrackingPage() {
+  <span class="keyword">return</span> (
+    <span class="tag">&lt;shippeek-tracker</span>
+      <span class="attr">tracking-number</span>=<span class="string">"794644790138"</span>
+      <span class="attr">carrier</span>=<span class="string">"fedex"</span>
+      <span class="attr">api-key</span>=<span class="string">"your-api-key"</span>
+    <span class="tag">/&gt;</span>
+  );
+}</pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-vue">
+            <div class="code-block">
+              <span class="code-label code-label-html">Vue</span>
+<pre><span class="tag">&lt;script setup&gt;</span>
+<span class="keyword">import</span> <span class="string">'@shippeek/components'</span>;
+<span class="tag">&lt;/script&gt;</span>
+
+<span class="tag">&lt;template&gt;</span>
+  <span class="tag">&lt;shippeek-tracker</span>
+    <span class="attr">tracking-number</span>=<span class="string">"794644790138"</span>
+    <span class="attr">carrier</span>=<span class="string">"fedex"</span>
+    <span class="attr">:api-key</span>=<span class="string">"apiKey"</span>
+  <span class="tag">/&gt;</span>
+<span class="tag">&lt;/template&gt;</span></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-svelte">
+            <div class="code-block">
+              <span class="code-label code-label-html">Svelte</span>
+<pre><span class="tag">&lt;script&gt;</span>
+  <span class="keyword">import</span> <span class="string">'@shippeek/components'</span>;
+  <span class="keyword">let</span> apiKey = <span class="string">'your-api-key'</span>;
+<span class="tag">&lt;/script&gt;</span>
+
+<span class="tag">&lt;shippeek-tracker</span>
+  <span class="attr">tracking-number</span>=<span class="string">"794644790138"</span>
+  <span class="attr">carrier</span>=<span class="string">"fedex"</span>
+  <span class="attr">api-key</span>={apiKey}
+<span class="tag">/&gt;</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <div class="card-section-header">TypeScript</div>
+          <div class="card-section-desc">For TypeScript projects using React, add type declarations for the custom elements.</div>
+          <div class="code-block">
+            <span class="code-label code-label-ts">global.d.ts</span>
+<pre><span class="keyword">declare namespace</span> JSX {
+  <span class="keyword">interface</span> IntrinsicElements {
+    <span class="string">'shippeek-tracker'</span>: <span class="keyword">any</span>;
+    <span class="string">'shippeek-rates'</span>: <span class="keyword">any</span>;
+    <span class="string">'shippeek-rate-card'</span>: <span class="keyword">any</span>;
+  }
+}</pre>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <div class="card-section-header">Individual imports</div>
+          <div class="card-section-desc">Import only the components you need to reduce bundle size.</div>
+          <div class="code-block">
+            <span class="code-label code-label-shell">JavaScript</span>
+<pre><span class="comment">// Import everything</span>
+<span class="keyword">import</span> <span class="string">'@shippeek/components'</span>;
+
+<span class="comment">// Or import individual components</span>
+<span class="keyword">import</span> <span class="string">'@shippeek/components/shippeek-tracker'</span>;
+<span class="keyword">import</span> <span class="string">'@shippeek/components/shippeek-rates'</span>;
+<span class="keyword">import</span> <span class="string">'@shippeek/components/shippeek-rate-card'</span>;</pre>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ─── shippeek-tracker ────────────────────── -->
@@ -695,16 +961,16 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>--sp-color-accent</code></td><td class="type">#2c6ecb</td><td>Primary / accent color</td></tr>
+              <tr><td><code>--sp-color-accent</code></td><td class="type">#303030</td><td>Primary / accent color</td></tr>
               <tr><td><code>--sp-color-bg</code></td><td class="type">#ffffff</td><td>Component background</td></tr>
-              <tr><td><code>--sp-color-surface</code></td><td class="type">#f6f6f7</td><td>Surface / subtle background</td></tr>
-              <tr><td><code>--sp-color-text-primary</code></td><td class="type">#202223</td><td>Primary text</td></tr>
-              <tr><td><code>--sp-color-text-secondary</code></td><td class="type">#6d7175</td><td>Secondary text</td></tr>
-              <tr><td><code>--sp-color-border</code></td><td class="type">#e1e3e5</td><td>Border color</td></tr>
-              <tr><td><code>--sp-color-success</code></td><td class="type">#008060</td><td>Success / delivered</td></tr>
-              <tr><td><code>--sp-color-error</code></td><td class="type">#d82c0d</td><td>Error / exception</td></tr>
-              <tr><td><code>--sp-radius</code></td><td class="type">8px</td><td>Border radius</td></tr>
-              <tr><td><code>--sp-font</code></td><td class="type">system fonts</td><td>Font family</td></tr>
+              <tr><td><code>--sp-color-surface</code></td><td class="type">#f7f7f7</td><td>Surface / subtle background</td></tr>
+              <tr><td><code>--sp-color-text-primary</code></td><td class="type">#303030</td><td>Primary text</td></tr>
+              <tr><td><code>--sp-color-text-secondary</code></td><td class="type">#616161</td><td>Secondary text</td></tr>
+              <tr><td><code>--sp-color-border</code></td><td class="type">#e3e3e3</td><td>Border color</td></tr>
+              <tr><td><code>--sp-color-success</code></td><td class="type">#047b5d</td><td>Success / delivered</td></tr>
+              <tr><td><code>--sp-color-error</code></td><td class="type">#e22c38</td><td>Error / exception</td></tr>
+              <tr><td><code>--sp-radius</code></td><td class="type">12px</td><td>Border radius</td></tr>
+              <tr><td><code>--sp-font</code></td><td class="type">Inter, system</td><td>Font family</td></tr>
             </tbody>
           </table>
         </div>
@@ -714,6 +980,17 @@
   </div>
 
   <script type="module">
+    // ── Usage tabs ──
+    document.getElementById('usage-tabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.tab');
+      if (!tab) return;
+      const target = tab.dataset.tab;
+      document.querySelectorAll('#usage-tabs .tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('tab-' + target).classList.add('active');
+    });
+
     // ── Tracker ──
     document.getElementById('tracker-go').addEventListener('click', () => {
       const tracker = document.getElementById('live-tracker');
