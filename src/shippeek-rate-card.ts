@@ -33,52 +33,64 @@ export class ShippeekRateCard extends LitElement {
   static styles = css`
     :host {
       display: block;
-      font-family: var(--sp-font, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
-      color: var(--sp-color-text-primary, #202223);
+      font-family: var(--sp-font, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+      color: var(--sp-color-text-primary, #303030);
+      -webkit-font-smoothing: antialiased;
     }
 
     .card {
       background: var(--sp-color-bg, #ffffff);
-      border: 1px solid var(--sp-color-border, #e1e3e5);
-      border-radius: var(--sp-radius, 8px);
-      padding: 20px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--sp-color-border, #e3e3e3);
+      border-radius: var(--sp-radius, 12px);
+      padding: 16px;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      gap: 12px;
       margin-bottom: 16px;
     }
 
     .carrier-info {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
+      min-width: 0;
     }
 
     .carrier-name {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--sp-color-text-primary, #202223);
+      font-size: 14px;
+      font-weight: 650;
+      color: #303030;
+      letter-spacing: -0.1px;
     }
 
     .service-type {
-      font-size: 13px;
-      color: var(--sp-color-text-secondary, #6d7175);
+      font-size: 12px;
+      color: #616161;
+    }
+
+    .price-block {
+      text-align: right;
+      flex-shrink: 0;
     }
 
     .price {
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 700;
-      color: var(--sp-color-text-primary, #202223);
+      color: #303030;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
     }
 
     .currency {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--sp-color-text-secondary, #6d7175);
+      font-size: 12px;
+      font-weight: 450;
+      color: #8a8a8a;
     }
 
     .details {
@@ -86,7 +98,7 @@ export class ShippeekRateCard extends LitElement {
       grid-template-columns: 1fr 1fr;
       gap: 12px;
       padding-top: 16px;
-      border-top: 1px solid var(--sp-color-border, #e1e3e5);
+      border-top: 1px solid #ebebeb;
     }
 
     .detail-item {
@@ -96,45 +108,48 @@ export class ShippeekRateCard extends LitElement {
     }
 
     .detail-label {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--sp-color-text-secondary, #6d7175);
+      font-size: 11px;
+      font-weight: 550;
+      color: #8a8a8a;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.3px;
     }
 
     .detail-value {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--sp-color-text-primary, #202223);
+      font-size: 13px;
+      font-weight: 550;
+      color: #303030;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
+      gap: 4px;
       padding: 2px 8px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 500;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 550;
+      width: fit-content;
+      margin-top: 4px;
     }
 
     .badge-guaranteed {
-      background: rgba(0, 128, 96, 0.1);
-      color: var(--sp-color-success, #008060);
+      background: #affebf;
+      color: #014b40;
     }
 
     .charges {
       margin-top: 16px;
       padding-top: 12px;
-      border-top: 1px solid var(--sp-color-border, #e1e3e5);
+      border-top: 1px solid #ebebeb;
     }
 
     .charges-title {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--sp-color-text-secondary, #6d7175);
+      font-size: 11px;
+      font-weight: 550;
+      color: #8a8a8a;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.3px;
       margin-bottom: 8px;
     }
 
@@ -142,24 +157,25 @@ export class ShippeekRateCard extends LitElement {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 4px 0;
-      font-size: 13px;
+      padding: 3px 0;
+      font-size: 12px;
     }
 
     .charge-name {
-      color: var(--sp-color-text-secondary, #6d7175);
+      color: #616161;
     }
 
     .charge-amount {
-      font-weight: 500;
-      color: var(--sp-color-text-primary, #202223);
+      font-weight: 550;
+      color: #303030;
+      font-variant-numeric: tabular-nums;
     }
 
     .error-state {
       padding: 20px;
       text-align: center;
-      color: var(--sp-color-error, #d82c0d);
-      font-size: 14px;
+      color: #8e0b21;
+      font-size: 13px;
     }
   `;
 
@@ -215,7 +231,7 @@ export class ShippeekRateCard extends LitElement {
               ? html`<span class="badge badge-guaranteed">Guaranteed</span>`
               : nothing}
           </div>
-          <div>
+          <div class="price-block">
             <span class="price">${this._formatCurrency(rate.total, rate.currency)}</span>
             <span class="currency"> ${rate.currency || 'USD'}</span>
           </div>

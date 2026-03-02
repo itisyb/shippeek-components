@@ -26,6 +26,9 @@ export class ShippeekTracker extends LitElement {
   @property({ attribute: 'api-url' })
   apiUrl = 'https://api.shippeek.com';
 
+  @property({ type: Boolean })
+  demo = false;
+
   @state()
   private _events: ShippeekTrackingEvent[] = [];
 
@@ -43,15 +46,16 @@ export class ShippeekTracker extends LitElement {
   static styles = css`
     :host {
       display: block;
-      font-family: var(--sp-font, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
-      color: var(--sp-color-text-primary, #202223);
+      font-family: var(--sp-font, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+      color: var(--sp-color-text-primary, #303030);
+      -webkit-font-smoothing: antialiased;
     }
 
     .card {
       background: var(--sp-color-bg, #ffffff);
-      border: 1px solid var(--sp-color-border, #e1e3e5);
-      border-radius: var(--sp-radius, 8px);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--sp-color-border, #e3e3e3);
+      border-radius: var(--sp-radius, 12px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
       overflow: hidden;
     }
 
@@ -59,131 +63,133 @@ export class ShippeekTracker extends LitElement {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 20px;
-      border-bottom: 1px solid var(--sp-color-border, #e1e3e5);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--sp-color-border, #ebebeb);
     }
 
     .header-left {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
 
     .tracking-label {
       font-size: 12px;
-      font-weight: 500;
-      color: var(--sp-color-text-secondary, #6d7175);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-weight: 450;
+      color: var(--sp-color-text-secondary, #616161);
     }
 
     .tracking-number {
-      font-size: 16px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 650;
       font-variant-numeric: tabular-nums;
+      letter-spacing: -0.1px;
     }
 
+    /* Polaris badges */
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 4px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 550;
+      line-height: 16px;
+      white-space: nowrap;
     }
 
     .badge-pending {
-      background: var(--sp-color-surface, #f6f6f7);
-      color: var(--sp-color-text-secondary, #6d7175);
+      background: #f1f1f1;
+      color: #616161;
     }
 
     .badge-in-transit {
-      background: rgba(44, 110, 203, 0.1);
-      color: var(--sp-color-accent, #2c6ecb);
+      background: #d5ebff;
+      color: #003a5a;
     }
 
     .badge-delivered {
-      background: rgba(0, 128, 96, 0.1);
-      color: var(--sp-color-success, #008060);
+      background: #affebf;
+      color: #014b40;
     }
 
     .badge-exception {
-      background: rgba(216, 44, 13, 0.1);
-      color: var(--sp-color-error, #d82c0d);
+      background: #fed1d7;
+      color: #8e0b21;
     }
 
+    /* Timeline */
     .timeline {
-      padding: 20px;
+      padding: 16px 20px;
+      position: relative;
     }
 
     .timeline-event {
       display: flex;
-      gap: 16px;
+      gap: 12px;
       position: relative;
-    }
-
-    .timeline-event:not(:last-child) {
+      padding-left: 16px;
       padding-bottom: 24px;
     }
 
-    .timeline-line {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      flex-shrink: 0;
-      width: 20px;
+    .timeline-event:last-child {
+      padding-bottom: 0;
+    }
+
+    /* Continuous vertical line — runs from first dot to last dot */
+    .timeline-event:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 14px;
+      bottom: 0;
+      width: 2px;
+      background: #d9d9d9;
     }
 
     .timeline-dot {
-      width: 12px;
-      height: 12px;
+      position: absolute;
+      left: 0;
+      top: 4px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: var(--sp-color-border, #e1e3e5);
-      border: 2px solid var(--sp-color-bg, #ffffff);
-      box-shadow: 0 0 0 2px var(--sp-color-border, #e1e3e5);
-      flex-shrink: 0;
+      background: #c4c4c4;
       z-index: 1;
     }
 
     .timeline-event:first-child .timeline-dot {
-      background: var(--sp-color-accent, #2c6ecb);
-      box-shadow: 0 0 0 2px var(--sp-color-accent, #2c6ecb);
-    }
-
-    .timeline-connector {
-      width: 2px;
-      flex-grow: 1;
-      background: var(--sp-color-border, #e1e3e5);
-      margin-top: 4px;
+      background: #303030;
+      box-shadow: 0 0 0 3px rgba(48, 48, 48, 0.12);
     }
 
     .event-content {
-      flex-grow: 1;
-      padding-top: 0;
+      min-width: 0;
+      flex: 1;
     }
 
     .event-summary {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--sp-color-text-primary, #202223);
-      margin-bottom: 4px;
+      font-size: 13px;
+      font-weight: 550;
+      color: var(--sp-color-text-primary, #303030);
+      margin-bottom: 2px;
+      line-height: 1.4;
     }
 
     .timeline-event:first-child .event-summary {
-      font-weight: 600;
+      font-weight: 650;
     }
 
     .event-meta {
       display: flex;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--sp-color-text-secondary, #6d7175);
+      gap: 8px;
+      font-size: 12px;
+      color: var(--sp-color-text-secondary, #616161);
+      line-height: 1.4;
     }
 
-    .event-location {
-      display: flex;
-      align-items: center;
-      gap: 4px;
+    .event-meta-sep {
+      color: #c4c4c4;
     }
 
     /* Loading skeleton */
@@ -198,37 +204,32 @@ export class ShippeekTracker extends LitElement {
     }
 
     .skeleton-line {
-      height: 14px;
-      background: var(--sp-color-surface, #f6f6f7);
-      border-radius: 4px;
+      height: 12px;
+      background: #f1f1f1;
+      border-radius: 6px;
       animation: pulse 1.5s ease-in-out infinite;
     }
 
-    .skeleton-line-short {
-      width: 120px;
-    }
-
-    .skeleton-line-medium {
-      width: 200px;
-    }
+    .skeleton-line-short { width: 100px; }
+    .skeleton-line-medium { width: 180px; }
 
     .skeleton-line-badge {
-      width: 80px;
-      height: 24px;
-      border-radius: 12px;
+      width: 72px;
+      height: 20px;
+      border-radius: 6px;
     }
 
     .skeleton-event {
       display: flex;
-      gap: 16px;
-      margin-bottom: 20px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .skeleton-dot {
-      width: 12px;
-      height: 12px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: var(--sp-color-surface, #f6f6f7);
+      background: #f1f1f1;
       flex-shrink: 0;
       animation: pulse 1.5s ease-in-out infinite;
     }
@@ -256,60 +257,114 @@ export class ShippeekTracker extends LitElement {
     }
 
     .error-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: rgba(216, 44, 13, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #fed1d7;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      color: #8e0b21;
+      font-weight: 700;
     }
 
     .error-message {
-      font-size: 14px;
-      color: var(--sp-color-text-secondary, #6d7175);
-      max-width: 300px;
+      font-size: 13px;
+      color: var(--sp-color-text-secondary, #616161);
+      max-width: 280px;
+      line-height: 1.5;
     }
 
     .retry-btn {
-      padding: 8px 16px;
-      background: var(--sp-color-accent, #2c6ecb);
+      padding: 6px 12px;
+      background: #303030;
       color: #ffffff;
       border: none;
-      border-radius: var(--sp-radius, 8px);
-      font-size: 14px;
-      font-weight: 500;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
       font-family: inherit;
-      transition: opacity 0.15s;
+      transition: background 0.1s;
     }
 
-    .retry-btn:hover {
-      opacity: 0.9;
-    }
+    .retry-btn:hover { background: #1a1a1a; }
+    .retry-btn:active { background: #111; }
 
     /* Missing config */
     .config-error {
       padding: 20px;
       text-align: center;
-      font-size: 14px;
-      color: var(--sp-color-text-secondary, #6d7175);
+      font-size: 13px;
+      color: var(--sp-color-text-secondary, #616161);
+      line-height: 1.5;
+    }
+
+    .config-error code {
+      font-size: 12px;
+      background: #f1f1f1;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: 'SF Mono', Menlo, monospace;
     }
 
     .empty-state {
       padding: 32px 20px;
       text-align: center;
-      color: var(--sp-color-text-secondary, #6d7175);
-      font-size: 14px;
+      color: var(--sp-color-text-secondary, #616161);
+      font-size: 13px;
     }
   `;
 
   connectedCallback() {
     super.connectedCallback();
+    if (this.demo) {
+      this._loadDemoData();
+      return;
+    }
     if (this.apiKey && this.trackingNumber && this.carrier) {
       this._fetchTracking();
     }
+  }
+
+  private _loadDemoData() {
+    this.trackingNumber = this.trackingNumber || '794644790138';
+    this.carrier = this.carrier || 'fedex';
+    this._status = 'In Transit';
+    this._events = [
+      {
+        createdDate: '2026-03-02',
+        eventDate: '2026-03-02',
+        eventTime: '14:32:00',
+        eventType: 'In Transit',
+        summary: 'In transit — arrived at FedEx facility',
+        geoCode: 'Memphis, TN',
+      },
+      {
+        createdDate: '2026-03-02',
+        eventDate: '2026-03-02',
+        eventTime: '06:15:00',
+        eventType: 'Departed',
+        summary: 'Departed FedEx origin facility',
+        geoCode: 'Los Angeles, CA',
+      },
+      {
+        createdDate: '2026-03-01',
+        eventDate: '2026-03-01',
+        eventTime: '18:47:00',
+        eventType: 'Picked Up',
+        summary: 'Picked up',
+        geoCode: 'Los Angeles, CA',
+      },
+      {
+        createdDate: '2026-03-01',
+        eventDate: '2026-03-01',
+        eventTime: '09:00:00',
+        eventType: 'Label Created',
+        summary: 'Shipment information sent to FedEx',
+        geoCode: 'Los Angeles, CA',
+      },
+    ];
   }
 
   disconnectedCallback() {
@@ -409,7 +464,7 @@ export class ShippeekTracker extends LitElement {
   }
 
   render() {
-    if (!this.apiKey) {
+    if (!this.demo && !this.apiKey) {
       return html`
         <div class="card">
           <div class="config-error">API key required. Set the <code>api-key</code> attribute.</div>
@@ -417,7 +472,7 @@ export class ShippeekTracker extends LitElement {
       `;
     }
 
-    if (!this.trackingNumber || !this.carrier) {
+    if (!this.demo && (!this.trackingNumber || !this.carrier)) {
       return html`
         <div class="card">
           <div class="config-error">
@@ -493,20 +548,15 @@ export class ShippeekTracker extends LitElement {
 
         <div class="timeline">
           ${this._events.map(
-            (event, i) => html`
+            (event) => html`
               <div class="timeline-event">
-                <div class="timeline-line">
-                  <div class="timeline-dot"></div>
-                  ${i < this._events.length - 1
-                    ? html`<div class="timeline-connector"></div>`
-                    : nothing}
-                </div>
+                <div class="timeline-dot"></div>
                 <div class="event-content">
                   <div class="event-summary">${event.summary || event.eventType}</div>
                   <div class="event-meta">
                     <span>${this._formatDate(event.eventDate, event.eventTime)}</span>
                     ${event.geoCode
-                      ? html`<span class="event-location">${event.geoCode}</span>`
+                      ? html`<span class="event-meta-sep">&middot;</span><span>${event.geoCode}</span>`
                       : nothing}
                   </div>
                 </div>

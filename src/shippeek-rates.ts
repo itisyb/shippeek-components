@@ -43,6 +43,9 @@ export class ShippeekRates extends LitElement {
   @property({ attribute: 'request-json' })
   requestJson = '';
 
+  @property({ type: Boolean })
+  demo = false;
+
   @state()
   private _rates: CarrierRate[] = [];
 
@@ -66,15 +69,16 @@ export class ShippeekRates extends LitElement {
   static styles = css`
     :host {
       display: block;
-      font-family: var(--sp-font, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
-      color: var(--sp-color-text-primary, #202223);
+      font-family: var(--sp-font, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+      color: var(--sp-color-text-primary, #303030);
+      -webkit-font-smoothing: antialiased;
     }
 
     .card {
       background: var(--sp-color-bg, #ffffff);
-      border: 1px solid var(--sp-color-border, #e1e3e5);
-      border-radius: var(--sp-radius, 8px);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--sp-color-border, #e3e3e3);
+      border-radius: var(--sp-radius, 12px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
       overflow: hidden;
     }
 
@@ -82,18 +86,23 @@ export class ShippeekRates extends LitElement {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--sp-color-border, #e1e3e5);
+      padding: 12px 16px;
+      border-bottom: 1px solid #ebebeb;
     }
 
     .card-title {
-      font-size: 16px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: -0.1px;
     }
 
     .rate-count {
-      font-size: 13px;
-      color: var(--sp-color-text-secondary, #6d7175);
+      font-size: 12px;
+      font-weight: 550;
+      color: #616161;
+      background: #f1f1f1;
+      padding: 2px 8px;
+      border-radius: 6px;
     }
 
     /* Table */
@@ -106,41 +115,38 @@ export class ShippeekRates extends LitElement {
       border-collapse: collapse;
     }
 
-    thead {
-      background: var(--sp-color-surface, #f6f6f7);
-    }
-
     th {
-      padding: 10px 16px;
+      padding: 8px 16px;
       text-align: left;
       font-size: 12px;
-      font-weight: 600;
-      color: var(--sp-color-text-secondary, #6d7175);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-weight: 550;
+      color: #616161;
       white-space: nowrap;
-      border-bottom: 1px solid var(--sp-color-border, #e1e3e5);
+      border-bottom: 1px solid #ebebeb;
+      background: #f7f7f7;
     }
 
     th.sortable {
       cursor: pointer;
       user-select: none;
+      transition: color 0.1s;
     }
 
     th.sortable:hover {
-      color: var(--sp-color-text-primary, #202223);
+      color: #303030;
     }
 
     .sort-arrow {
       display: inline-block;
-      margin-left: 4px;
-      font-size: 10px;
+      margin-left: 2px;
+      font-size: 9px;
+      opacity: 0.6;
     }
 
     td {
-      padding: 14px 16px;
-      font-size: 14px;
-      border-bottom: 1px solid var(--sp-color-border, #e1e3e5);
+      padding: 10px 16px;
+      font-size: 13px;
+      border-bottom: 1px solid #ebebeb;
       vertical-align: middle;
     }
 
@@ -150,85 +156,20 @@ export class ShippeekRates extends LitElement {
 
     tr.data-row {
       cursor: pointer;
-      transition: background 0.1s;
+      transition: background 0.08s;
+      position: relative;
     }
 
     tr.data-row:hover {
-      background: var(--sp-color-surface, #f6f6f7);
+      background: #f7f7f7;
     }
 
     tr.data-row.selected {
-      background: rgba(44, 110, 203, 0.06);
+      background: #f0f5ff;
     }
 
-    tr.data-row:nth-child(even) {
-      background: rgba(246, 246, 247, 0.5);
-    }
-
-    tr.data-row:nth-child(even):hover {
-      background: var(--sp-color-surface, #f6f6f7);
-    }
-
-    tr.data-row.selected:nth-child(even) {
-      background: rgba(44, 110, 203, 0.06);
-    }
-
-    .carrier-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .carrier-name {
-      font-weight: 600;
-      color: var(--sp-color-text-primary, #202223);
-    }
-
-    .carrier-code {
-      font-size: 12px;
-      color: var(--sp-color-text-secondary, #6d7175);
-      text-transform: uppercase;
-    }
-
-    .price-cell {
-      font-weight: 700;
-      font-size: 15px;
-      font-variant-numeric: tabular-nums;
-      color: var(--sp-color-text-primary, #202223);
-    }
-
-    .transit-cell {
-      font-variant-numeric: tabular-nums;
-    }
-
-    .service-cell {
-      max-width: 200px;
-      color: var(--sp-color-text-secondary, #6d7175);
-    }
-
-    .badge-guaranteed {
-      display: inline-flex;
-      align-items: center;
-      padding: 1px 6px;
-      border-radius: 10px;
-      font-size: 11px;
-      font-weight: 500;
-      background: rgba(0, 128, 96, 0.1);
-      color: var(--sp-color-success, #008060);
-      margin-left: 6px;
-    }
-
-    .selected-indicator {
-      width: 3px;
-      background: var(--sp-color-accent, #2c6ecb);
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-    }
-
-    tr.data-row {
-      position: relative;
+    tr.data-row.selected:hover {
+      background: #e8f0fe;
     }
 
     tr.data-row.selected td:first-child::before {
@@ -238,29 +179,76 @@ export class ShippeekRates extends LitElement {
       top: 0;
       bottom: 0;
       width: 3px;
-      background: var(--sp-color-accent, #2c6ecb);
+      background: #303030;
+      border-radius: 0 2px 2px 0;
+    }
+
+    .carrier-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .carrier-name {
+      font-weight: 600;
+      color: #303030;
+      font-size: 13px;
+    }
+
+    .carrier-code {
+      font-size: 11px;
+      color: #8a8a8a;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .price-cell {
+      font-weight: 650;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      color: #303030;
+    }
+
+    .transit-cell {
+      font-variant-numeric: tabular-nums;
+      color: #616161;
+      font-size: 13px;
+    }
+
+    .service-cell {
+      max-width: 200px;
+      color: #616161;
+      font-size: 13px;
+    }
+
+    .badge-guaranteed {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 550;
+      background: #affebf;
+      color: #014b40;
+      margin-left: 6px;
     }
 
     /* Loading skeleton */
-    .skeleton {
-      padding: 0;
-    }
+    .skeleton { padding: 0; }
 
     .skeleton-row {
       display: flex;
       gap: 16px;
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--sp-color-border, #e1e3e5);
+      padding: 12px 16px;
+      border-bottom: 1px solid #ebebeb;
     }
 
-    .skeleton-row:last-child {
-      border-bottom: none;
-    }
+    .skeleton-row:last-child { border-bottom: none; }
 
     .skeleton-cell {
-      height: 16px;
-      background: var(--sp-color-surface, #f6f6f7);
-      border-radius: 4px;
+      height: 14px;
+      background: #f1f1f1;
+      border-radius: 6px;
       animation: pulse 1.5s ease-in-out infinite;
     }
 
@@ -280,59 +268,82 @@ export class ShippeekRates extends LitElement {
     }
 
     .error-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: rgba(216, 44, 13, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #fed1d7;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      color: #8e0b21;
+      font-weight: 700;
     }
 
     .error-message {
-      font-size: 14px;
-      color: var(--sp-color-text-secondary, #6d7175);
-      max-width: 300px;
+      font-size: 13px;
+      color: #616161;
+      max-width: 280px;
+      line-height: 1.5;
     }
 
     .retry-btn {
-      padding: 8px 16px;
-      background: var(--sp-color-accent, #2c6ecb);
+      padding: 6px 12px;
+      background: #303030;
       color: #ffffff;
       border: none;
-      border-radius: var(--sp-radius, 8px);
-      font-size: 14px;
-      font-weight: 500;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
       font-family: inherit;
-      transition: opacity 0.15s;
+      transition: background 0.1s;
     }
 
-    .retry-btn:hover {
-      opacity: 0.9;
-    }
+    .retry-btn:hover { background: #1a1a1a; }
 
     .config-error {
       padding: 20px;
       text-align: center;
-      font-size: 14px;
-      color: var(--sp-color-text-secondary, #6d7175);
+      font-size: 13px;
+      color: #616161;
+      line-height: 1.5;
+    }
+
+    .config-error code {
+      font-size: 12px;
+      background: #f1f1f1;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: 'SF Mono', Menlo, monospace;
     }
 
     .empty-state {
       padding: 32px 20px;
       text-align: center;
-      color: var(--sp-color-text-secondary, #6d7175);
-      font-size: 14px;
+      color: #616161;
+      font-size: 13px;
     }
   `;
 
   connectedCallback() {
     super.connectedCallback();
+    if (this.demo) {
+      this._loadDemoData();
+      return;
+    }
     if (this.apiKey && this.requestJson) {
       this._fetchRates();
     }
+  }
+
+  private _loadDemoData() {
+    this._rates = [
+      { ref: 'r1', id: 'r1', status: 'ok', carrier: 'Estes Express', carrierCode: 'exla', serviceType: 'Standard', serviceDescription: 'Standard LTL', total: 452.38, days: 3, mode: 'LTL', paymentTerms: 'Prepaid', charges: [{ name: 'Linehaul', amount: 380.00, code: 'LH', providerDetail: 'Base freight' }, { name: 'Fuel Surcharge', amount: 72.38, code: 'FSC', providerDetail: 'Fuel adjustment' }], guaranteedService: false },
+      { ref: 'r2', id: 'r2', status: 'ok', carrier: 'FedEx Freight', carrierCode: 'fxfe', serviceType: 'Priority', serviceDescription: 'FedEx Freight Priority', total: 618.50, days: 2, mode: 'LTL', paymentTerms: 'Prepaid', charges: [{ name: 'Linehaul', amount: 520.00, code: 'LH', providerDetail: 'Base freight' }, { name: 'Fuel Surcharge', amount: 98.50, code: 'FSC', providerDetail: 'Fuel adjustment' }], guaranteedService: true },
+      { ref: 'r3', id: 'r3', status: 'ok', carrier: 'XPO Logistics', carrierCode: 'cnwy', serviceType: 'Standard', serviceDescription: 'Standard LTL', total: 389.75, days: 4, mode: 'LTL', paymentTerms: 'Prepaid', charges: [{ name: 'Linehaul', amount: 335.00, code: 'LH', providerDetail: 'Base freight' }, { name: 'Fuel Surcharge', amount: 54.75, code: 'FSC', providerDetail: 'Fuel adjustment' }], guaranteedService: false },
+      { ref: 'r4', id: 'r4', status: 'ok', carrier: 'Old Dominion', carrierCode: 'odfl', serviceType: 'Standard', serviceDescription: 'OD Domestic LTL', total: 510.20, days: 3, mode: 'LTL', paymentTerms: 'Prepaid', charges: [{ name: 'Linehaul', amount: 440.00, code: 'LH', providerDetail: 'Base freight' }, { name: 'Fuel Surcharge', amount: 70.20, code: 'FSC', providerDetail: 'Fuel adjustment' }], guaranteedService: false },
+      { ref: 'r5', id: 'r5', status: 'ok', carrier: 'Saia', carrierCode: 'saia', serviceType: 'Standard', serviceDescription: 'Saia LTL Freight', total: 425.00, days: 3, mode: 'LTL', paymentTerms: 'Prepaid', charges: [{ name: 'Linehaul', amount: 365.00, code: 'LH', providerDetail: 'Base freight' }, { name: 'Fuel Surcharge', amount: 60.00, code: 'FSC', providerDetail: 'Fuel adjustment' }], guaranteedService: false },
+    ];
   }
 
   disconnectedCallback() {
@@ -444,7 +455,7 @@ export class ShippeekRates extends LitElement {
   }
 
   render() {
-    if (!this.apiKey) {
+    if (!this.demo && !this.apiKey) {
       return html`
         <div class="card">
           <div class="config-error">API key required. Set the <code>api-key</code> attribute.</div>
@@ -452,7 +463,7 @@ export class ShippeekRates extends LitElement {
       `;
     }
 
-    if (!this.requestJson) {
+    if (!this.demo && !this.requestJson) {
       return html`
         <div class="card">
           <div class="config-error">

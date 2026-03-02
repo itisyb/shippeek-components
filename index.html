@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shippeek Components</title>
+  <link rel="stylesheet" href="/src/tokens.css" />
+  <script type="module" src="/src/index.ts"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --p-bg: #f6f6f7;
+      --p-bg-surface: #ffffff;
+      --p-bg-surface-secondary: #f2f2f3;
+      --p-bg-surface-hover: #f7f7f8;
+      --p-bg-fill-brand: #303030;
+      --p-border: #e3e3e3;
+      --p-border-secondary: #ebebeb;
+      --p-text: #303030;
+      --p-text-secondary: #616161;
+      --p-text-subdued: #8a8a8a;
+      --p-text-brand: #005bd3;
+      --p-text-inverse: #ffffff;
+      --p-shadow-100: 0 1px 0 0 rgba(0,0,0,.05);
+      --p-shadow-200: 0 3px 1px -1px rgba(0,0,0,.07);
+      --p-shadow-300: 0 4px 6px -2px rgba(0,0,0,.1);
+      --p-radius-200: 8px;
+      --p-radius-300: 12px;
+      --p-space-100: 4px;
+      --p-space-200: 8px;
+      --p-space-300: 12px;
+      --p-space-400: 16px;
+      --p-space-500: 20px;
+      --p-space-600: 24px;
+      --p-space-800: 32px;
+      --p-space-1200: 48px;
+      --p-font: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --p-font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', Menlo, monospace;
+      --p-interactive: #005bd3;
+      --p-interactive-hover: #004299;
+      --p-success: #008060;
+      --p-focus-ring: 0 0 0 3px rgba(0, 91, 211, 0.25);
+    }
+
+    body {
+      font-family: var(--p-font);
+      background: var(--p-bg);
+      color: var(--p-text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ─── Topbar ────────────────────────────────── */
+    .topbar {
+      background: var(--p-bg-fill-brand);
+      height: 56px;
+      display: flex;
+      align-items: center;
+      padding: 0 var(--p-space-600);
+    }
+
+    .topbar-inner {
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: var(--p-space-300);
+    }
+
+    .topbar-logo {
+      display: flex;
+      align-items: center;
+      gap: var(--p-space-300);
+      text-decoration: none;
+    }
+
+    .topbar-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--p-interactive);
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+    }
+
+    .topbar-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: #fff;
+    }
+
+    .topbar-name {
+      color: var(--p-text-inverse);
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.2px;
+    }
+
+    .topbar-sep {
+      color: rgba(255,255,255,.25);
+      font-weight: 300;
+    }
+
+    .topbar-section {
+      color: rgba(255,255,255,.7);
+      font-size: 14px;
+      font-weight: 450;
+    }
+
+    .topbar-badge {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 550;
+      color: rgba(255,255,255,.5);
+      background: rgba(255,255,255,.08);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* ─── Page ──────────────────────────────────── */
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: var(--p-space-800) var(--p-space-600) 80px;
+    }
+
+    .page-header {
+      margin-bottom: var(--p-space-1200);
+    }
+
+    .page-header h1 {
+      font-size: 24px;
+      font-weight: 650;
+      letter-spacing: -0.4px;
+      color: var(--p-text);
+      margin-bottom: var(--p-space-200);
+    }
+
+    .page-header p {
+      font-size: 15px;
+      color: var(--p-text-secondary);
+      line-height: 1.55;
+      max-width: 580px;
+    }
+
+    /* ─── Component section ─────────────────────── */
+    .component-section {
+      margin-bottom: var(--p-space-1200);
+    }
+
+    .component-header {
+      margin-bottom: var(--p-space-400);
+    }
+
+    .component-header h2 {
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.2px;
+      color: var(--p-text);
+      margin-bottom: var(--p-space-100);
+    }
+
+    .component-header p {
+      font-size: 14px;
+      color: var(--p-text-secondary);
+      line-height: 1.5;
+    }
+
+    .component-name {
+      font-family: var(--p-font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--p-text-brand);
+      background: rgba(0, 91, 211, 0.06);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    /* ─── Card ──────────────────────────────────── */
+    .card {
+      background: var(--p-bg-surface);
+      border: 1px solid var(--p-border);
+      border-radius: var(--p-radius-300);
+      box-shadow: var(--p-shadow-100);
+      overflow: hidden;
+    }
+
+    .card + .card {
+      margin-top: var(--p-space-400);
+    }
+
+    .card-section {
+      padding: var(--p-space-500);
+    }
+
+    .card-section + .card-section {
+      border-top: 1px solid var(--p-border-secondary);
+    }
+
+    .card-section-header {
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--p-text);
+      margin-bottom: var(--p-space-300);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .card-section-desc {
+      font-size: 13px;
+      color: var(--p-text-secondary);
+      line-height: 1.5;
+      margin-bottom: var(--p-space-400);
+    }
+
+    /* ─── Example preview ──────────────────────── */
+    .example-preview {
+      background: var(--p-bg-surface-secondary);
+      border: 1px solid var(--p-border-secondary);
+      border-radius: var(--p-radius-200);
+      padding: var(--p-space-500);
+    }
+
+    /* ─── Forms (Polaris-style) ─────────────────── */
+    .form-row {
+      display: grid;
+      gap: var(--p-space-300);
+    }
+
+    .form-row-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .form-row-2 { grid-template-columns: 1fr 1fr; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--p-space-100);
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 550;
+      color: var(--p-text);
+    }
+
+    .field-input {
+      font-size: 13px;
+      font-family: var(--p-font);
+      padding: 8px 12px;
+      border: 1px solid var(--p-border);
+      border-radius: var(--p-radius-200);
+      background: var(--p-bg-surface);
+      color: var(--p-text);
+      transition: border-color 0.1s, box-shadow 0.1s;
+      outline: none;
+      height: 36px;
+    }
+
+    .field-input:hover {
+      border-color: #c4c4c4;
+    }
+
+    .field-input:focus {
+      border-color: var(--p-interactive);
+      box-shadow: var(--p-focus-ring);
+    }
+
+    .field-input::placeholder {
+      color: var(--p-text-subdued);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--p-font);
+      border-radius: var(--p-radius-200);
+      cursor: pointer;
+      transition: background 0.1s, box-shadow 0.1s;
+      border: 1px solid transparent;
+      height: 36px;
+    }
+
+    .btn-primary {
+      color: var(--p-text-inverse);
+      background: var(--p-bg-fill-brand);
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      background: #1a1a1a;
+    }
+
+    .btn-primary:active {
+      background: #111;
+    }
+
+    .btn-primary:focus-visible {
+      box-shadow: var(--p-focus-ring);
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    /* ─── Event log ────────────────────────────── */
+    .event-log {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--p-bg-surface-secondary);
+      border: 1px solid var(--p-border-secondary);
+      border-radius: var(--p-radius-200);
+      font-size: 12px;
+      font-family: var(--p-font-mono);
+      color: var(--p-text-subdued);
+      margin-top: var(--p-space-300);
+    }
+
+    .event-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--p-text-subdued);
+      flex-shrink: 0;
+    }
+
+    .event-dot.active {
+      background: var(--p-success);
+    }
+
+    /* ─── Card grid ────────────────────────────── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--p-space-400);
+    }
+
+    /* ─── Props table ──────────────────────────── */
+    .props-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .props-table th {
+      text-align: left;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--p-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      background: var(--p-bg-surface-secondary);
+      border-bottom: 1px solid var(--p-border);
+    }
+
+    .props-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--p-border-secondary);
+      vertical-align: top;
+      color: var(--p-text);
+    }
+
+    .props-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .props-table code {
+      font-family: var(--p-font-mono);
+      font-size: 12px;
+      background: rgba(0, 91, 211, 0.06);
+      color: var(--p-text-brand);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .props-table .type {
+      font-family: var(--p-font-mono);
+      font-size: 12px;
+      color: var(--p-text-secondary);
+    }
+
+    /* ─── Responsive ───────────────────────────── */
+    @media (max-width: 720px) {
+      .page { padding: var(--p-space-500) var(--p-space-400) 64px; }
+      .form-row-3, .form-row-2 { grid-template-columns: 1fr; }
+      .card-grid { grid-template-columns: 1fr; }
+      .component-name { display: block; margin-left: 0; margin-top: 4px; }
+      .props-table { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Topbar ────────────────────────────────── -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="topbar-logo" href="#">
+        <div class="topbar-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9 1.96 2.5H17V9.5h2.5zM18 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        </div>
+        <span class="topbar-name">Shippeek</span>
+      </a>
+      <span class="topbar-sep">/</span>
+      <span class="topbar-section">Components</span>
+      <span class="topbar-badge">v0.1.0</span>
+    </div>
+  </div>
+
+  <!-- ─── Page ──────────────────────────────────── -->
+  <div class="page">
+    <div class="page-header">
+      <h1>Components</h1>
+      <p>Self-contained web components for shipment tracking and rate comparison. Drop into React, Vue, Svelte, Astro, or plain HTML.</p>
+    </div>
+
+    <!-- ─── shippeek-tracker ────────────────────── -->
+    <div class="component-section">
+      <div class="component-header">
+        <h2>Tracking Timeline <span class="component-name">&lt;shippeek-tracker&gt;</span></h2>
+        <p>Displays a step-by-step tracking timeline for a shipment. Fetches data from the Shippeek API and updates automatically.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-section">
+          <div class="card-section-header">Example</div>
+          <div class="example-preview">
+            <shippeek-tracker demo></shippeek-tracker>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <div class="card-section-header">Try it live</div>
+          <div class="card-section-desc">Connect to the Shippeek API with your credentials to fetch real tracking data.</div>
+          <div class="form-row form-row-3">
+            <div class="field">
+              <label class="field-label">Tracking number</label>
+              <input id="tracking-input" class="field-input" type="text" placeholder="794644790138" />
+            </div>
+            <div class="field">
+              <label class="field-label">Carrier</label>
+              <input id="carrier-input" class="field-input" type="text" placeholder="fedex" />
+            </div>
+            <div class="field">
+              <label class="field-label">API key</label>
+              <input id="tracker-api-key" class="field-input" type="text" placeholder="sk_live_..." />
+            </div>
+          </div>
+          <div style="margin-top: var(--p-space-300);">
+            <button id="tracker-go" class="btn btn-primary" type="button">Track shipment</button>
+          </div>
+          <div style="margin-top: var(--p-space-400);">
+            <div class="example-preview">
+              <shippeek-tracker id="live-tracker"></shippeek-tracker>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <div class="card-section-header">Props</div>
+          <table class="props-table">
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>tracking-number</code></td>
+                <td class="type">string</td>
+                <td>—</td>
+                <td>The tracking number to look up</td>
+              </tr>
+              <tr>
+                <td><code>carrier</code></td>
+                <td class="type">string</td>
+                <td>—</td>
+                <td>Carrier code (e.g. fedex, ups)</td>
+              </tr>
+              <tr>
+                <td><code>api-key</code></td>
+                <td class="type">string</td>
+                <td>—</td>
+                <td>Your Shippeek API key</td>
+              </tr>
+              <tr>
+                <td><code>api-url</code></td>
+                <td class="type">string</td>
+                <td><code>https://api.shippeek.com</code></td>
+                <td>Base API URL</td>
+              </tr>
+              <tr>
+                <td><code>demo</code></td>
+                <td class="type">boolean</td>
+                <td><code>false</code></td>
+                <td>Render with sample data (no API call)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── shippeek-rates ──────────────────────── -->
+    <div class="component-section">
+      <div class="component-header">
+        <h2>Rate Comparison <span class="component-name">&lt;shippeek-rates&gt;</span></h2>
+        <p>Sortable rate table that fetches LTL or parcel rates from multiple carriers. Click a row to select it.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-section">
+          <div class="card-section-header">Example</div>
+          <div class="example-preview">
+            <shippeek-rates id="demo-rates" demo></shippeek-rates>
+          </div>
+          <div class="event-log" id="rates-log">
+            <div class="event-dot"></div>
+            <span>Click a row to fire the shippeek-rate-selected event</span>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <div class="card-section-header">Try it live</div>
+          <div class="card-section-desc">Fetch rates from the Shippeek API. Uses a sample request body (90210 to 10001, 500 lbs, class 70).</div>
+          <div class="form-row form-row-2">
+            <div class="field">
+              <label class="field-label">Mode</label>
+              <select id="rates-mode" class="field-input">
+                <option value="ltl">LTL</option>
+                <option value="parcel">Parcel</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label">API key</label>
+              <input id="rates-api-key" class="field-input" type="text" placeholder="sk_live_..." />
+            </div>
+          </div>
+          <div style="margin-top: var(--p-space-300);">
+            <button id="rates-go" class="btn btn-primary" type="button">Fetch rates</button>
+          </div>
+          <div style="margin-top: var(--p-space-400);">
+            <div class="example-preview">
+              <shippeek-rates id="live-rates"></shippeek-rates>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <div class="card-section-header">Props</div>
+          <table class="props-table">
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>api-key</code></td>
+                <td class="type">string</td>
+                <td>—</td>
+                <td>Your Shippeek API key</td>
+              </tr>
+              <tr>
+                <td><code>api-url</code></td>
+                <td class="type">string</td>
+                <td><code>https://api.shippeek.com</code></td>
+                <td>Base API URL</td>
+              </tr>
+              <tr>
+                <td><code>mode</code></td>
+                <td class="type">"ltl" | "parcel"</td>
+                <td><code>ltl</code></td>
+                <td>Rate mode</td>
+              </tr>
+              <tr>
+                <td><code>request-json</code></td>
+                <td class="type">string (JSON)</td>
+                <td>—</td>
+                <td>JSON-stringified rate request body</td>
+              </tr>
+              <tr>
+                <td><code>demo</code></td>
+                <td class="type">boolean</td>
+                <td><code>false</code></td>
+                <td>Render with sample data (no API call)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-section">
+          <div class="card-section-header">Events</div>
+          <table class="props-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Detail</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>shippeek-rate-selected</code></td>
+                <td class="type">CarrierRate</td>
+                <td>Fired when a user clicks a rate row</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── shippeek-rate-card ──────────────────── -->
+    <div class="component-section">
+      <div class="component-header">
+        <h2>Rate Card <span class="component-name">&lt;shippeek-rate-card&gt;</span></h2>
+        <p>Presentational card for a single rate with charge breakdown. No API calls — pass a rate object via <code>rate-json</code>.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-section">
+          <div class="card-section-header">Example</div>
+          <div class="card-grid">
+            <div class="example-preview">
+              <shippeek-rate-card
+                rate-json='{"carrier":"Estes Express","carrierCode":"exla","serviceType":"Standard","serviceDescription":"Standard LTL","total":452.38,"days":3,"mode":"LTL","paymentTerms":"Prepaid","charges":[{"name":"Linehaul","amount":380.00,"code":"LH","providerDetail":"Base freight charge"},{"name":"Fuel Surcharge","amount":72.38,"code":"FSC","providerDetail":"Current fuel adjustment"}],"guaranteedService":false,"ref":"rate-001","status":"ok","id":"r1"}'
+              ></shippeek-rate-card>
+            </div>
+            <div class="example-preview">
+              <shippeek-rate-card
+                rate-json='{"carrier":"FedEx Freight","carrierCode":"fxfe","serviceType":"Priority","serviceDescription":"FedEx Freight Priority","total":618.50,"days":2,"mode":"LTL","paymentTerms":"Prepaid","charges":[{"name":"Linehaul","amount":520.00,"code":"LH","providerDetail":"Base freight charge"},{"name":"Fuel Surcharge","amount":98.50,"code":"FSC","providerDetail":"Current fuel adjustment"}],"guaranteedService":true,"ref":"rate-002","status":"ok","id":"r2"}'
+              ></shippeek-rate-card>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <div class="card-section-header">Props</div>
+          <table class="props-table">
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>rate-json</code></td>
+                <td class="type">string (JSON)</td>
+                <td>—</td>
+                <td>JSON-stringified CarrierRate object</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Customization ───────────────────────── -->
+    <div class="component-section">
+      <div class="component-header">
+        <h2>Customization</h2>
+        <p>Override CSS custom properties to match your brand. All components inherit from these tokens.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-section">
+          <div class="card-section-header">Design tokens</div>
+          <table class="props-table">
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>--sp-color-accent</code></td><td class="type">#2c6ecb</td><td>Primary / accent color</td></tr>
+              <tr><td><code>--sp-color-bg</code></td><td class="type">#ffffff</td><td>Component background</td></tr>
+              <tr><td><code>--sp-color-surface</code></td><td class="type">#f6f6f7</td><td>Surface / subtle background</td></tr>
+              <tr><td><code>--sp-color-text-primary</code></td><td class="type">#202223</td><td>Primary text</td></tr>
+              <tr><td><code>--sp-color-text-secondary</code></td><td class="type">#6d7175</td><td>Secondary text</td></tr>
+              <tr><td><code>--sp-color-border</code></td><td class="type">#e1e3e5</td><td>Border color</td></tr>
+              <tr><td><code>--sp-color-success</code></td><td class="type">#008060</td><td>Success / delivered</td></tr>
+              <tr><td><code>--sp-color-error</code></td><td class="type">#d82c0d</td><td>Error / exception</td></tr>
+              <tr><td><code>--sp-radius</code></td><td class="type">8px</td><td>Border radius</td></tr>
+              <tr><td><code>--sp-font</code></td><td class="type">system fonts</td><td>Font family</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module">
+    // ── Tracker ──
+    document.getElementById('tracker-go').addEventListener('click', () => {
+      const tracker = document.getElementById('live-tracker');
+      const tn = document.getElementById('tracking-input').value.trim();
+      const carrier = document.getElementById('carrier-input').value.trim();
+      const apiKey = document.getElementById('tracker-api-key').value.trim();
+      if (tn) tracker.setAttribute('tracking-number', tn);
+      if (carrier) tracker.setAttribute('carrier', carrier);
+      if (apiKey) tracker.setAttribute('api-key', apiKey);
+    });
+
+    // ── Rates ──
+    const sampleRequest = {
+      originPostalCode: '90210',
+      destPostalCode: '10001',
+      items: [{ weight: 500, freightClass: 70, pieces: 1 }],
+    };
+
+    document.getElementById('rates-go').addEventListener('click', () => {
+      const rates = document.getElementById('live-rates');
+      const apiKey = document.getElementById('rates-api-key').value.trim();
+      const mode = document.getElementById('rates-mode').value;
+      if (apiKey) rates.setAttribute('api-key', apiKey);
+      rates.setAttribute('mode', mode);
+      rates.setAttribute('request-json', JSON.stringify(sampleRequest));
+    });
+
+    // ── Rate selected event ──
+    document.getElementById('demo-rates').addEventListener('shippeek-rate-selected', (e) => {
+      const rate = e.detail;
+      const log = document.getElementById('rates-log');
+      log.innerHTML = `<div class="event-dot active"></div><span>Selected: ${rate.carrier} — ${rate.serviceDescription} — $${rate.total.toFixed(2)}</span>`;
+    });
+  </script>
+
+</body>
+</html>
