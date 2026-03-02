@@ -1,0 +1,36 @@
+{
+  "name": "@shippeek/components",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Self-contained Lit web components for Shippeek shipping API — tracker, rates, rate card",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./shippeek-tracker": "./dist/shippeek-tracker.js",
+    "./shippeek-rates": "./dist/shippeek-rates.js",
+    "./shippeek-rate-card": "./dist/shippeek-rate-card.js",
+    "./tokens.css": "./src/tokens.css"
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/itisyb/shippeek-components.git"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lit": "^3.2.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0"
+  }
+}
