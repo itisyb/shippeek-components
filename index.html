@@ -393,8 +393,9 @@
 
     /* ─── Code block ──────────────────────────── */
     .code-block {
-      background: #1e1e1e;
-      color: #d4d4d4;
+      background: #fafafa;
+      color: #303030;
+      border: 1px solid var(--p-border-secondary);
       border-radius: var(--p-radius-200);
       padding: 14px 16px;
       font-family: var(--p-font-mono);
@@ -404,12 +405,14 @@
       position: relative;
     }
 
-    .code-block .comment { color: #6a9955; }
-    .code-block .keyword { color: #569cd6; }
-    .code-block .string { color: #ce9178; }
-    .code-block .tag { color: #569cd6; }
-    .code-block .attr { color: #9cdcfe; }
-    .code-block .punct { color: #808080; }
+    .code-block pre { margin: 0; }
+
+    .code-block .comment { color: #8a8a8a; }
+    .code-block .keyword { color: #7c3aed; }
+    .code-block .string { color: #047b5d; }
+    .code-block .tag { color: #005bd3; }
+    .code-block .attr { color: #b45309; }
+    .code-block .punct { color: #8a8a8a; }
 
     .code-label {
       display: inline-flex;
@@ -423,23 +426,23 @@
     }
 
     .code-label-shell {
-      background: rgba(255,255,255,.08);
-      color: #8a8a8a;
+      background: #f1f1f1;
+      color: #616161;
     }
 
     .code-label-html {
-      background: rgba(227, 76, 38, 0.1);
-      color: #e34c26;
+      background: rgba(0, 91, 211, 0.06);
+      color: #005bd3;
     }
 
     .code-label-react {
-      background: rgba(97, 218, 251, 0.1);
-      color: #61dafb;
+      background: rgba(0, 91, 211, 0.06);
+      color: #005bd3;
     }
 
     .code-label-ts {
-      background: rgba(49, 120, 198, 0.1);
-      color: #3178c6;
+      background: rgba(124, 58, 237, 0.06);
+      color: #7c3aed;
     }
 
     /* ─── Tabs ────────────────────────────────── */
